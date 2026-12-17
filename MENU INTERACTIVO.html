@@ -1,181 +1,233 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <div style="display: flex; justify-content: center;">
-        <h1 style="color:rgba(206, 12, 12, 0.945); font-size:30px;">Proyecto poli</h1>
-      </div>
-      <section></section>
-    <div style="display: flex; justify-content: center;">
-      <h2 style="color:rgb(170, 46, 46); font-size:40px;">Nuestro Menu </h2>
-    </div>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menú de Restaurante</title>
-  <style>
-    
-  
-    body {
-      font-family: 'Arial', sans-serif;
-      text-align: center;
-    }
-
-    #menu-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .menu-item {
-      border: 1px solid #0e0d0d;
-      margin: 10px;
-      padding: 15px;
-      width: 200px;
-      text-align: center;
-    }
-
-    .menu-item img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .menu-item button {
-      margin-top: 10px;
-      padding: 8px 12px;
-      background-color: rgb(235, 12, 12);
-      color: rgb(248, 246, 246);
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-</style>
-</head>
-<body>
-<meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="shortcut icon" href="/IMAGENES/fav" type="image/x-icon">
-        <link rel="stylesheet" href="./CSS O HTML/normalize.css">
-        <link rel="stylesheet" href="./CSS O HTML/fuente.css">
-        <link rel="stylesheet" type="text/css" href="styles.css">
-        
+  <title>RAPIDELI - Menú Interactivo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
 </head>
 <body>
 
-  <div id="menu-container">
-    <div class="menu-item">
-      <img src="https://hamburguesasdelrodeo.com/cdn/shop/products/hamburguesa_doble_carne_1024x1024.png?v=1594184497" width="280px">
-      <h3>Hamburguesa de Carne</h3>
-      <p>Precio: $ 15000</p>
-      <button onclick="solicitarProducto('Hamburguesa de Carne', 15000)">Solicitar</button>
-    </div>
-
-    <div class="menu-item">
-      <img src="https://dondepele.localhero.com.co/uploads/lh86_dondepele/products/23/es/img-HAMBURGUESA-SENCILLA-DE-CARNE-Mediano.jpg" width="280px">
-      <h3>Hamburguesa de Pollo</h3>
-      <p>Precio: $ 16000</p>
-      <button onclick="solicitarProducto('Hamburguesa de Pollo', 16000)">Solicitar</button>
-    </div>
-
-    <div class="menu-item">
-        <img src="https://www.peppergourmet.com/app_data_archivos/peppergourmet.soomi.co/productos/producto_7a1c8287054ad833f3f39a8f04df7c094e8613831669741460.jpg" width="280px">
-        <h3>Pizza</h3>
-        <p>Precio: $ 6000</p>
-        <button onclick="solicitarProducto('Pizza', 6000)">Solicitar</button>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo">RAPIDELI</a>
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="openAdminBtn" aria-label="Panel de administración">Admin</button>
+        <div class="cart-indicator">
+        <button class="btn btn-secondary cart-btn" id="cartBtn" aria-label="Ver carrito">
+          Carrito
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
       </div>
+      <div class="menu-toggle" id="menuToggle" aria-label="Menú principal">
+        ☰
+      </div>
+    </div>
+  </header>
 
-      <div id="menu-container">
-        <div class="menu-item">
-          <img src="https://caracol.com.co/resizer/8S5LQmJKaj3J0Ul8SM0vMyIsf3s=/1024x1024/filters:format(jpg):quality(70):focal(742x692:752x702)/cloudfront-us-east-1.images.arcpublishing.com/prisaradioco/B34NSZP6ONBTVCU2IFESKLQ3XM.jpg" width="280px">
-          <h3>Hot Dog</h3>
-          <p>Precio: $ 14000</p>
-          <button onclick="solicitarProducto('Hot Dog', 14000)">Solicitar</button>
-        </div>
-    
-        <div class="menu-item">
-          <img src="https://hermes-files.pulzo2.com/images/9997a4d5-9d01-4738-9469-cdecc29735d0.jpg" width="280px">
-          <h3>Salchipapa</h3>
-          <p>Precio: $ 12000</p>
-          <button onclick="solicitarProducto('Salchipapa', 12000)">Solicitar</button>
-        </div>
-    
-        <div class="menu-item">
-            <img src="https://www.cookwithnabeela.com/wp-content/uploads/2023/02/ChickenNuggets.webp" width="280px">
-            <h3>Nuggets de Pollo</h3>
-            <p>Precio: $ 12000</p>
-            <button onclick="solicitarProducto('Nuggets de Pollo', 12000)">Solicitar</button>
+  <!-- ===== NAVIGATION MOBILE ===== -->
+  <nav class="nav-links" id="navLinks">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#carrito">Carrito</a>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <h1>Bienvenidos a <span>RAPIDELI</span></h1>
+      <p>El mejor sabor en cada bocado. Pide desde tu celular y recibe en minutos.</p>
+      <button class="btn btn-primary" id="openCartBtn">Ir al Carrito</button>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORÍAS ===== -->
+  <section class="categories" id="categorias">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nuestras Categorías</h2>
+        <p>Explora todos los sabores disponibles</p>
+      </div>
+      <div class="categories-container">
+        <button class="category-btn active" data-category="todo">Todos</button>
+        <button class="category-btn" data-category="pizzas">Pizzas</button>
+        <button class="category-btn" data-category="hamburguesas">Hamburguesas</button>
+        <button class="category-btn" data-category="lasaña">Lasaña</button>
+        <button class="category-btn" data-category="salchipapas">Salchipapas</button>
+        <button class="category-btn" data-category="bebidas">Bebidas</button>
+        <button class="category-btn" data-category="jugos naturales">Jugos naturales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTOS ===== -->
+  <section class="products" id="productos">
+    <div class="container">
+      <div class="products-grid" id="productsGrid">
+        <!-- Products will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CARRITO LATERAL ===== -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Mi Carrito</h3>
+      <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <div class="cart-empty">
+        <p>No hay productos en el carrito</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total" id="cartTotal">$0</div>
+      <button class="btn btn-primary cart-checkout" id="checkoutBtn" disabled>
+        Finalizar Pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== FORMULARIO PEDIDO ===== -->
+  <div class="order-modal-overlay" id="orderModal" role="dialog" aria-modal="true">
+    <div class="order-modal">
+      <div class="order-modal-header">
+        <h2>Finalizar pedido <span>RAPIDELI</span></h2>
+        <button class="order-modal-close" id="modalClose" aria-label="Cerrar modal">×</button>
+      </div>
+      <div class="order-modal-body">
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="nombreCliente">Nombre completo</label>
+            <input type="text" id="nombreCliente" required>
           </div>
-
-          <div id="menu-container">
-            <div class="menu-item">
-              <img src="https://www.unileverfoodsolutions.com.co/dam/global-ufs/mcos/NOLA/calcmenu/recipes/col-recipies/fruco/ALITAS-SALSA-1024X1024-px.jpg" width="280px">
-              <h3>Alitas BBQ</h3>
-              <p>Precio: $ 11000</p>
-              <button onclick="solicitarProducto('Alitas BBQ', 11000)">Solicitar</button>
+          <div class="form-group">
+            <label for="telefonoCliente">Teléfono</label>
+            <input type="tel" id="telefonoCliente" required>
+          </div>
+          <div class="form-group">
+            <label for="direccionCliente">Dirección de entrega</label>
+            <input type="text" id="direccionCliente" required>
+          </div>
+          <div class="form-group">
+            <label for="mesaCliente">Número de mesa</label>
+            <select id="mesaCliente">
+              <option value="">Seleccione una mesa</option>
+              <option value="1">Mesa 1</option>
+              <option value="2">Mesa 2</option>
+              <option value="3">Mesa 3</option>
+              <option value="4">Mesa 4</option>
+              <option value="5">Mesa 5</option>
+              <option value="6">Mesa 6</option>
+              <option value="7">Mesa 7</option>
+              <option value="8">Mesa 8</option>
+              <option value="9">Mesa 9</option>
+              <option value="10">Mesa 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Forma de pago</label>
+            <div class="payment-options">
+              <label class="radio-option">
+                <input type="radio" name="pago" value="efectivo" checked>
+                <span>Efectivo (entrega)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="pago" value="tarjeta">
+                <span>Tarjeta</span>
+              </label>
             </div>
-        
-            <div class="menu-item">
-              <img src="https://i.bssl.es/guiamaximin/2022/01/Costillar-iberico-a-baja-temperatura-glaseado-con-barbacoa-La-Lupa-1024x1024.jpg" width="280px">
-              <h3>Costillas BBQ</h3>
-              <p>Precio: $ 20000</p>
-              <button onclick="solicitarProducto('Costillas BBQ', 20000)">Solicitar</button>
-            </div>
-        
-            <div class="menu-item">
-                <img src="https://assets.afcdn.com/recipe/20210419/119565_w1024h1024c1cx259cy517.jpg" width="280px">
-                <h3>Lasaña</h3>
-                <p>Precio: $ 17000</p>
-                <button onclick="solicitarProducto('Lasaña', 17000)">Solicitar</button>
-              </div>
-
-              <div id="menu-container">
-                <div class="menu-item">
-                  <img src="https://www.publimetro.co/resizer/h8IXIBBwVrBceT8JZCHVtvx3JS8=/1024x1024/filters:format(jpg):quality(70)/cloudfront-us-east-1.images.arcpublishing.com/metroworldnews/GCNIWKJBPFDNNB7TCFYMHDHOFI.jpg" width="280px">
-                  <h3>Porcion Papas Fritas</h3>
-                  <p>Precio: $ 5000</p>
-                  <button onclick="solicitarProducto('Porcion Papas Fritas', 5000)">Solicitar</button>
-                </div>
-            
-                <div class="menu-item">
-                  <img src="https://www.fayerwayer.com/resizer/h-veuM_h9D1OhoH4yWSEeTK2GdA=/1024x1024/filters:format(jpg):quality(70)/cloudfront-us-east-1.images.arcpublishing.com/metroworldnews/33LF7CFWMVF43K55TNDGAYUMLA.jpg" width="280px">
-                  <h3>Gaseosas</h3>
-                  <p>Precio: $ 2500</p>
-                  <button onclick="solicitarProducto('Gaseosas', 2500)">Solicitar</button>
-                </div>
-            
-                <di class="menu-item">
-                    <img src="https://www.nutriologamurguia.com/wp-content/uploads/2023/03/Recetario-Jugos-2023-1-1024x1024.jpg" width="280px">
-                    <h3>Jugos Naturales en Agua y Leche</h3>
-                    <p>Precio: $ 7000</p>
-                    <button onclick="solicitarProducto('LJugos Naturales en Agua y Lecheasaña', 7000)">Solicitar</button>
-                
+          </div>
+        </form>
+      </div>
+      <div class="order-modal-footer">
+        <button type="submit" class="btn btn-secondary" id="cancelOrderBtn">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="submitOrderBtn">Confirmar pedido</button>
+      </div>
+    </div>
   </div>
 
-<select id="mesa-selector">
-      <option value="1">Mesa 1</option>
-      <option value="2">Mesa 2</option>
-      <option value="3">Mesa 3</option>
-      <option value="4">Mesa 4</option>
-      <option value="5">Mesa 5</option>
-      <option value="6">Mesa 6</option>
-      <option value="7">Mesa 7</option>
-      <option value="8">Mesa 8</option>
-      <option value="9">Mesa 9</option>
-      <option value="10">Mesa 10</option>
-      <option value="11">Mesa 11</option>
-      <option value="12">Mesa 12</option>
-    </select>
+  <!-- ===== PANEL ADMINISTRADOR ===== -->
+  <div class="admin-panel" id="adminPanel" style="display: none;">
+    <div class="admin-overlay" id="adminOverlay"></div>
+    <div class="admin-container">
+      <div class="admin-header">
+        <h2>Panel de Administración RAPIDELI</h2>
+        <button class="admin-close" id="adminClose" aria-label="Cerrar panel administrador">×</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="categorias">Categorías</button>
+        <button class="admin-tab" data-tab="productos">Productos</button>
+      </div>
+      
+      <!-- Pestaña Categorías -->
+      <div class="admin-panel-content" id="adminCategorias">
+        <h3>Gestión de Categorías</h3>
+        <div class="admin-form">
+          <input type="text" id="nuevaCategoria" placeholder="Nombre de categoría">
+          <button class="btn btn-secondary" id="añadirCategoria">Añadir Categoría</button>
+        </div>
+        <div id="categoriasLista" class="admin-list"></div>
+      </div>
+      
+      <!-- Pestaña Productos -->
+      <div class="admin-panel-content" id="adminProductos">
+        <h3>Gestión de Productos</h3>
+        <div class="admin-form">
+          <select id="categoriaProducto">
+            <option value="pizzas">Pizzas</option>
+            <option value="hamburguesas">Hamburguesas</option>
+            <option value="lasaña">Lasaña</option>
+            <option value="salchipapas">Salchipapas</option>
+            <option value="bebidas">Bebidas</option>
+            <option value="jugos naturales">Jugos naturales</option>
+          </select>
+          <input type="text" id="nombreProducto" placeholder="Nombre del producto">
+          <input type="number" id="precioProducto" placeholder="Precio">
+          <input type="text" id="descripcionProducto" placeholder="Descripción">
+          <input type="file" id="imagenProducto" accept="image/*">
+          <button class="btn btn-secondary" id="añadirProducto">Añadir Producto</button>
+        </div>
+        <div id="productosLista" class="admin-list"></div>
+      </div>
+    </div>
   </div>
 
-  <script>
-   function solicitarProducto(nombre, precio) {
-            const mesaSeleccionada = document.getElementById("mesa-selector").value;
-            alert(`Producto solicitado: ${nombre}\nPrecio: $${precio}\nMesa: ${mesaSeleccionada}`);
-    }
-  </script>
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>RAPIDELI</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#categorias">Categorías</a></li>
+            <li><a href="#productos">Productos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li><a href="#">Sobre nosotros</a></li>
+            <li><a href="#">Ubicación</a></li>
+            <li><a href="#">Horarios</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p>WhatsApp: <a href="https://wa.me/573001234567" target="_blank">+57 300 123 4567</a></p>
+          <p>Horas: Lun - Dom 10:00 - 22:00</p>
+        </div>
+      </div>
+      <p class="footer-bottom">
+        © 2026 RAPIDELI. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
 
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/app.js"></script>
 </body>
 </html>
