@@ -3,231 +3,270 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAPIDELI - Menú Interactivo</title>
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="Pide tus platos favoritos en RAPIDELI.">
+  <title>RAPIDELI | Menú</title>
   <link rel="stylesheet" href="css/estilos.css">
-  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+  <link rel="icon" href="img/favicon.jpg" type="image/jpeg">
+  <script src="js/pizzas.js" defer></script>
+  <script src="js/hamburguesas.js" defer></script>
+  <script src="js/lasana.js" defer></script>
+  <script src="js/salchipapas.js" defer></script>
+  <script src="js/bebidas.js" defer></script>
+  <script src="js/jugos.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-
-  <!-- ===== HEADER ===== -->
-  <header>
-    <div class="container header-container">
-      <a href="#" class="logo">RAPIDELI</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <img class="business-logo" alt="" hidden>
+        <span class="brand-name">RAPIDELI</span><span class="brand-dot">.</span>
+      </a>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-controls="mainNav" aria-expanded="false">Menú</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#productos">Menú</a>
+      </nav>
       <div class="header-actions">
-        <button class="btn btn-secondary" id="openAdminBtn" aria-label="Panel de administración">Admin</button>
-        <div class="cart-indicator">
-        <button class="btn btn-secondary cart-btn" id="cartBtn" aria-label="Ver carrito">
-          Carrito
-          <span class="cart-badge" id="cartBadge">0</span>
+        <button class="button button-outline" id="openAdminBtn" type="button">Admin</button>
+        <button class="button button-dark cart-trigger" id="openCartBtn" type="button" aria-label="Abrir carrito">
+          Carrito <span class="cart-badge" id="cartBadge">0</span>
         </button>
-      </div>
-      <div class="menu-toggle" id="menuToggle" aria-label="Menú principal">
-        ☰
       </div>
     </div>
   </header>
 
-  <!-- ===== NAVIGATION MOBILE ===== -->
-  <nav class="nav-links" id="navLinks">
-    <a href="#inicio">Inicio</a>
-    <a href="#productos">Productos</a>
-    <a href="#carrito">Carrito</a>
-  </nav>
-
-  <!-- ===== HERO SECTION ===== -->
-  <section class="hero" id="inicio">
-    <div class="container">
-      <h1>Bienvenidos a <span>RAPIDELI</span></h1>
-      <p>El mejor sabor en cada bocado. Pide desde tu celular y recibe en minutos.</p>
-      <button class="btn btn-primary" id="openCartBtn">Ir al Carrito</button>
-    </div>
-  </section>
-
-  <!-- ===== CATEGORÍAS ===== -->
-  <section class="categories" id="categorias">
-    <div class="container">
-      <div class="section-header">
-        <h2>Nuestras Categorías</h2>
-        <p>Explora todos los sabores disponibles</p>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content container">
+        <p class="eyebrow">SABOR QUE LLEGA A TI</p>
+        <h1>Tu antojo,<br><span>a un clic.</span></h1>
+        <p class="hero-copy" id="welcomeMessage">Platos preparados al momento, ingredientes frescos y todo lo que te gusta en un solo lugar.</p>
+        <a class="button button-primary" href="#productos">Explorar el menú <span aria-hidden="true">→</span></a>
       </div>
-      <div class="categories-container">
-        <button class="category-btn active" data-category="todo">Todos</button>
-        <button class="category-btn" data-category="pizzas">Pizzas</button>
-        <button class="category-btn" data-category="hamburguesas">Hamburguesas</button>
-        <button class="category-btn" data-category="lasaña">Lasaña</button>
-        <button class="category-btn" data-category="salchipapas">Salchipapas</button>
-        <button class="category-btn" data-category="bebidas">Bebidas</button>
-        <button class="category-btn" data-category="jugos naturales">Jugos naturales</button>
-      </div>
-    </div>
-  </section>
+      <div class="hero-mark" aria-hidden="true">R</div>
+    </section>
 
-  <!-- ===== PRODUCTOS ===== -->
-  <section class="products" id="productos">
-    <div class="container">
-      <div class="products-grid" id="productsGrid">
-        <!-- Products will be rendered by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CARRITO LATERAL ===== -->
-  <aside class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-      <h3>Mi Carrito</h3>
-      <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">×</button>
-    </div>
-    <div id="cartItems" class="cart-items">
-      <div class="cart-empty">
-        <p>No hay productos en el carrito</p>
-      </div>
-    </div>
-    <div class="cart-footer">
-      <div class="cart-total" id="cartTotal">$0</div>
-      <button class="btn btn-primary cart-checkout" id="checkoutBtn" disabled>
-        Finalizar Pedido
-      </button>
-    </div>
-  </aside>
-
-  <!-- ===== FORMULARIO PEDIDO ===== -->
-  <div class="order-modal-overlay" id="orderModal" role="dialog" aria-modal="true">
-    <div class="order-modal">
-      <div class="order-modal-header">
-        <h2>Finalizar pedido <span>RAPIDELI</span></h2>
-        <button class="order-modal-close" id="modalClose" aria-label="Cerrar modal">×</button>
-      </div>
-      <div class="order-modal-body">
-        <form id="orderForm">
-          <div class="form-group">
-            <label for="nombreCliente">Nombre completo</label>
-            <input type="text" id="nombreCliente" required>
+    <section class="categories section-shell" id="categorias">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PARA CADA ANTOJO</p>
+            <h2>Explora el menú</h2>
           </div>
-          <div class="form-group">
-            <label for="telefonoCliente">Teléfono</label>
-            <input type="tel" id="telefonoCliente" required>
-          </div>
-          <div class="form-group">
-            <label for="direccionCliente">Dirección de entrega</label>
-            <input type="text" id="direccionCliente" required>
-          </div>
-          <div class="form-group">
-            <label for="mesaCliente">Número de mesa</label>
-            <select id="mesaCliente">
-              <option value="">Seleccione una mesa</option>
-              <option value="1">Mesa 1</option>
-              <option value="2">Mesa 2</option>
-              <option value="3">Mesa 3</option>
-              <option value="4">Mesa 4</option>
-              <option value="5">Mesa 5</option>
-              <option value="6">Mesa 6</option>
-              <option value="7">Mesa 7</option>
-              <option value="8">Mesa 8</option>
-              <option value="9">Mesa 9</option>
-              <option value="10">Mesa 10</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Forma de pago</label>
-            <div class="payment-options">
-              <label class="radio-option">
-                <input type="radio" name="pago" value="efectivo" checked>
-                <span>Efectivo (entrega)</span>
-              </label>
-              <label class="radio-option">
-                <input type="radio" name="pago" value="tarjeta">
-                <span>Tarjeta</span>
-              </label>
-            </div>
-          </div>
-        </form>
+          <p>Elige una categoría y encuentra tu próximo favorito.</p>
+        </div>
+        <div class="category-filters" id="categoryFilters" aria-label="Filtrar por categoría"></div>
       </div>
-      <div class="order-modal-footer">
-        <button type="submit" class="btn btn-secondary" id="cancelOrderBtn">Cancelar</button>
-        <button type="submit" class="btn btn-primary" id="submitOrderBtn">Confirmar pedido</button>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ===== PANEL ADMINISTRADOR ===== -->
-  <div class="admin-panel" id="adminPanel" style="display: none;">
-    <div class="admin-overlay" id="adminOverlay"></div>
-    <div class="admin-container">
-      <div class="admin-header">
-        <h2>Panel de Administración RAPIDELI</h2>
-        <button class="admin-close" id="adminClose" aria-label="Cerrar panel administrador">×</button>
-      </div>
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="categorias">Categorías</button>
-        <button class="admin-tab" data-tab="productos">Productos</button>
-      </div>
-      
-      <!-- Pestaña Categorías -->
-      <div class="admin-panel-content" id="adminCategorias">
-        <h3>Gestión de Categorías</h3>
-        <div class="admin-form">
-          <input type="text" id="nuevaCategoria" placeholder="Nombre de categoría">
-          <button class="btn btn-secondary" id="añadirCategoria">Añadir Categoría</button>
+    <section class="products section-shell" id="productos">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HECHO PARA DISFRUTAR</p>
+            <h2>Nuestros productos</h2>
+          </div>
+          <p id="productCount" aria-live="polite"></p>
         </div>
-        <div id="categoriasLista" class="admin-list"></div>
+        <div class="products-grid" id="productsGrid"></div>
+        <p class="empty-state" id="emptyProducts" hidden>No hay productos activos en esta categoría.</p>
       </div>
-      
-      <!-- Pestaña Productos -->
-      <div class="admin-panel-content" id="adminProductos">
-        <h3>Gestión de Productos</h3>
-        <div class="admin-form">
-          <select id="categoriaProducto">
-            <option value="pizzas">Pizzas</option>
-            <option value="hamburguesas">Hamburguesas</option>
-            <option value="lasaña">Lasaña</option>
-            <option value="salchipapas">Salchipapas</option>
-            <option value="bebidas">Bebidas</option>
-            <option value="jugos naturales">Jugos naturales</option>
-          </select>
-          <input type="text" id="nombreProducto" placeholder="Nombre del producto">
-          <input type="number" id="precioProducto" placeholder="Precio">
-          <input type="text" id="descripcionProducto" placeholder="Descripción">
-          <input type="file" id="imagenProducto" accept="image/*">
-          <button class="btn btn-secondary" id="añadirProducto">Añadir Producto</button>
-        </div>
-        <div id="productosLista" class="admin-list"></div>
-      </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>RAPIDELI</h4>
-          <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#categorias">Categorías</a></li>
-            <li><a href="#productos">Productos</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Información</h4>
-          <ul>
-            <li><a href="#">Sobre nosotros</a></li>
-            <li><a href="#">Ubicación</a></li>
-            <li><a href="#">Horarios</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contacto</h4>
-          <p>WhatsApp: <a href="https://wa.me/573001234567" target="_blank">+57 300 123 4567</a></p>
-          <p>Horas: Lun - Dom 10:00 - 22:00</p>
-        </div>
-      </div>
-      <p class="footer-bottom">
-        © 2026 RAPIDELI. Todos los derechos reservados.
-      </p>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand brand-light" href="#inicio">
+        <img class="business-logo" alt="" hidden>
+        <span class="brand-name">RAPIDELI</span><span class="brand-dot">.</span>
+      </a>
+      <p>Preparado con cariño. Disfrútalo donde estés.</p>
+      <p class="footer-contact">Teléfono: <a id="footerPhone" href="#"></a></p>
+      <p class="footer-contact">WhatsApp: <a id="footerWhatsapp" href="#"></a></p>
+      <p class="footer-contact" id="footerAddress"></p>
+      <small>© 2026 RAPIDELI</small>
     </div>
   </footer>
 
-  <!-- ===== SCRIPTS ===== -->
-  <script src="js/app.js"></script>
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartSidebar" aria-labelledby="cartTitle" aria-modal="true" role="dialog" hidden>
+    <div class="drawer-heading">
+      <div>
+        <p class="eyebrow">TU SELECCIÓN</p>
+        <h2 id="cartTitle">Tu carrito <span id="cartItemCount"></span></h2>
+      </div>
+      <button class="icon-button" id="cartClose" type="button" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div class="summary-line"><span>Total</span><strong id="cartTotal">P. Consultar</strong></div>
+      <p class="summary-note" id="cartNote"></p>
+      <button class="button button-primary button-wide" id="checkoutBtn" type="button" disabled>Finalizar pedido</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <section class="order-modal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="drawer-heading">
+        <div>
+          <p class="eyebrow">YA CASI ESTÁ</p>
+          <h2 id="orderTitle">Datos de entrega</h2>
+        </div>
+        <button class="icon-button" id="modalClose" type="button" aria-label="Cerrar formulario">×</button>
+      </div>
+      <form id="orderForm">
+        <div id="orderDetailsForm">
+          <label class="field">
+            <span>Nombre completo</span>
+            <input id="nombreCliente" name="nombre" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>Dirección de entrega</span>
+            <input id="direccionCliente" name="direccion" autocomplete="street-address" required>
+          </label>
+          <label class="field">
+            <span>Teléfono de contacto</span>
+            <input id="telefonoCliente" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required>
+          </label>
+          <p class="form-message" id="orderMessage" role="status"></p>
+          <div class="modal-actions">
+            <button class="button button-outline" id="cancelOrderBtn" type="button">Volver</button>
+            <button class="button button-primary" type="submit">Preparar pedido y fotos</button>
+          </div>
+        </div>
+        <section class="order-share-step" id="orderShareStep" aria-labelledby="orderShareTitle" hidden>
+          <h3 id="orderShareTitle">Pedido listo para compartir</h3>
+          <p id="orderShareInstructions" role="status"></p>
+          <div class="order-photo-list" id="orderSharePhotos"></div>
+          <div class="modal-actions order-share-actions">
+            <button class="button button-outline" id="backToOrderDetails" type="button">Volver a los datos</button>
+            <button class="button button-primary" id="shareOrderFilesBtn" type="button" hidden>Compartir fotos y pedido</button>
+            <a class="button button-outline" id="openWhatsappTextBtn" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp solo con texto</a>
+            <button class="button button-outline" id="clearCartAfterOrderBtn" type="button" hidden>Ya envié el pedido; vaciar carrito</button>
+          </div>
+        </section>
+      </form>
+    </section>
+  </div>
+
+  <div class="admin-login-backdrop" id="adminLogin" hidden>
+    <section class="admin-login-window" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <div class="drawer-heading">
+        <div>
+          <p class="eyebrow">ACCESO RESTRINGIDO</p>
+          <h2 id="adminLoginTitle">Iniciar sesión</h2>
+        </div>
+        <button class="icon-button" id="adminLoginClose" type="button" aria-label="Cerrar inicio de sesión">×</button>
+      </div>
+      <form id="adminLoginForm">
+        <label class="field"><span>Usuario</span><input id="adminUsername" name="username" autocomplete="username" required></label>
+        <label class="field"><span>Contraseña</span><input id="adminPassword" name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-message" id="adminLoginMessage" role="status"></p>
+        <div class="modal-actions">
+          <button class="button button-outline" id="adminLoginCancel" type="button">Cancelar</button>
+          <button class="button button-primary" type="submit">Entrar</button>
+        </div>
+        <p class="admin-help">Acceso local para este navegador; no sustituye la seguridad de un servidor.</p>
+      </form>
+    </section>
+  </div>
+
+  <div class="admin-backdrop" id="adminPanel" hidden>
+    <section class="admin-window" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow">GESTIÓN DEL NEGOCIO</p>
+          <h2 id="adminTitle">Administración RAPIDELI</h2>
+        </div>
+        <div class="admin-heading-actions">
+          <button class="button button-outline" id="adminLogout" type="button">Cerrar sesión</button>
+          <button class="icon-button" id="adminClose" type="button" aria-label="Cerrar administración">×</button>
+        </div>
+      </div>
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab active" type="button" role="tab" data-admin-tab="categories" aria-selected="true">Categorías</button>
+        <button class="admin-tab" type="button" role="tab" data-admin-tab="products" aria-selected="false">Productos</button>
+        <button class="admin-tab" type="button" role="tab" data-admin-tab="settings" aria-selected="false">Configuración del negocio</button>
+      </div>
+
+      <section class="admin-panel-content" id="adminCategories" data-admin-panel="categories">
+        <h3>Categorías del menú</h3>
+        <form class="category-editor" id="categoryForm">
+          <input id="editingCategoryId" type="hidden">
+          <label class="field"><span>Nombre</span><input id="categoryNameInput" required></label>
+          <label class="field"><span>Orden de aparición</span><input id="categoryOrderInput" type="number" min="1" step="1" value="1" required></label>
+          <label class="field file-field"><span>Imagen representativa</span><input id="categoryPhoto" type="file" accept="image/*"><small id="categoryPhotoHelp">Opcional. La imagen se guarda localmente en este navegador.</small></label>
+          <label class="admin-checkbox"><input id="categoryActive" type="checkbox" checked> Categoría activa</label>
+          <div class="editor-actions">
+            <button class="button button-primary" id="categorySubmit" type="submit">Añadir categoría</button>
+            <button class="button button-outline" id="categoryCancel" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <div class="admin-list" id="categoryList"></div>
+      </section>
+
+      <section class="admin-panel-content" id="adminProducts" data-admin-panel="products" hidden>
+        <h3 id="productFormTitle">Añadir producto</h3>
+        <form class="product-editor" id="productForm">
+          <input id="editingProductId" type="hidden">
+          <label class="field"><span>Nombre</span><input id="productName" required></label>
+          <label class="field"><span>Categoría</span><select id="productCategory" required></select></label>
+          <label class="field"><span>Descripción</span><textarea id="productDescription" rows="2" required></textarea></label>
+          <label class="field"><span>Precio de venta (COP)</span><input id="productPrice" type="number" min="1" step="1" required></label>
+          <label class="field file-field"><span>Fotografía</span><input id="productPhoto" type="file" accept="image/*"><small id="photoHelp">Selecciona una fotografía al crear un producto. Los cambios se guardan en este navegador.</small></label>
+          <div class="editor-actions">
+            <button class="button button-primary" id="productSubmit" type="submit">Guardar producto</button>
+            <button class="button button-outline" id="productCancel" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <div class="admin-list product-admin-list" id="productList"></div>
+      </section>
+
+      <section class="admin-panel-content" id="adminSettings" data-admin-panel="settings" hidden>
+        <h3>Configuración del negocio</h3>
+        <form class="business-settings-form" id="businessSettingsForm">
+          <label class="field"><span>Nombre comercial</span><input id="businessName" required></label>
+          <label class="field"><span>Logo</span><input id="businessLogo" type="file" accept="image/*"><small>Se guarda en IndexedDB de este navegador.</small></label>
+          <label class="field"><span>Teléfono de contacto</span><input id="businessPhone" type="tel" autocomplete="tel"></label>
+          <label class="field"><span>WhatsApp para pedidos (prefijo internacional)</span><input id="businessWhatsapp" type="tel" inputmode="tel" placeholder="573195059272" required></label>
+          <label class="field"><span>Dirección del establecimiento</span><input id="businessAddress"></label>
+          <label class="field full-width"><span>Texto de bienvenida</span><textarea id="businessWelcome" rows="2" required></textarea></label>
+          <label class="field full-width"><span>Mensaje de confirmación</span><textarea id="businessConfirmation" rows="2" required></textarea></label>
+          <div class="editor-actions full-width"><button class="button button-primary" type="submit">Guardar configuración del negocio</button></div>
+        </form>
+        <form class="admin-credentials-form" id="adminCredentialsForm">
+          <h4>Credenciales administrativas</h4>
+          <p class="admin-help">Deja un campo vacío para conservarlo. Al guardar, el cambio aplica en este navegador.</p>
+          <label class="field"><span>Nuevo usuario</span><input id="newAdminUsername" autocomplete="username"></label>
+          <label class="field"><span>Nueva contraseña</span><input id="newAdminPassword" type="password" autocomplete="new-password" minlength="4"></label>
+          <button class="button button-outline" type="submit">Actualizar credenciales</button>
+        </form>
+        <p class="admin-help">Productos, categorías, precios, configuración y carrito se guardan localmente; no se sincronizan entre dispositivos.</p>
+      </section>
+    </section>
+  </div>
+
+  <div class="modal-backdrop category-delete-backdrop" id="categoryDeleteModal" hidden>
+    <section class="order-modal category-delete-modal" role="dialog" aria-modal="true" aria-labelledby="categoryDeleteTitle">
+      <div class="drawer-heading">
+        <div><p class="eyebrow">CONFIRMAR CAMBIO</p><h2 id="categoryDeleteTitle">Eliminar categoría</h2></div>
+        <button class="icon-button" id="categoryDeleteClose" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <form id="categoryDeleteForm">
+        <p id="categoryDeleteWarning"></p>
+        <ul class="category-delete-products" id="categoryDeleteProducts"></ul>
+        <label class="field" id="categoryReplacementField"><span>Reasignar productos a</span><select id="categoryReplacement" required></select></label>
+        <div class="modal-actions">
+          <button class="button button-outline" id="categoryDeleteCancel" type="button">Cancelar</button>
+          <button class="button button-primary admin-action-danger" type="submit">Reasignar y eliminar</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

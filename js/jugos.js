@@ -1,56 +1,10 @@
-/* ===== JUGOS NATURALES MODULE ===== */
 const jugos = [
-  {
-    id: 25,
-    nombre: "Jugo de Mora",
-    precio: 0, // Precio pending - por configurar
-    categoria: "jugos naturales",
-    img: "img/jugo-mora.jpg",
-    descripcion: "Extracto natural de mora con azúcar"
-  },
-  {
-    id: 26,
-    nombre: "Jugo de Mango",
-    precio: 0, // Precio pending - por configurar
-    categoria: "jugos naturales",
-    img: "img/jugo-mango.jpg",
-    descripcion: "Extracto natural de mango con azúcar"
-  },
-  {
-    id: 27,
-    nombre: "Jugo de Maracuyá",
-    precio: 0, // Precio pending - por configurar
-    categoria: "jugos naturales",
-    img: "img/jugo-maracuyá.jpg",
-    descripcion: "Extracto natural de maracuyá con azúcar"
-  },
-  {
-    id: 28,
-    nombre: "Jugo de Fresa",
-    precio: 0, // Precio pending - por configurar
-    categoria: "jugos naturales",
-    img: "img/jugo-fresa.jpg",
-    descripcion: "Extracto natural de fresa con azúcar"
-  },
-  {
-    id: 29,
-    nombre: "Jugo de Lulo",
-    precio: 0, // Precio pending - por configurar
-    categoria: "jugos naturales",
-    img: "img/jugo-lulo.jpg",
-    descripcion: "Extracto natural de lulo con azúcar"
-  },
-  {
-    id: 30,
-    nombre: "Jugo de Guanábana",
-    precio: 0, // Precio pending - por configurar
-    categoria: "jugos naturales",
-    img: "img/jugo-guanabana.jpg",
-    descripcion: "Extracto natural de guanábana con azúcar"
-  }
+  { id: 25, nombre: 'Jugo de Mora', precio: 7000, categoria: 'jugos naturales', img: 'img/jugos/jugo-mora.jpg', descripcion: 'Jugo natural de mora', activo: true },
+  { id: 26, nombre: 'Jugo de Mango', precio: 7000, categoria: 'jugos naturales', img: 'img/jugos/jugo-mango.jpg', descripcion: 'Jugo natural de mango', activo: true },
+  { id: 27, nombre: 'Jugo de Maracuyá', precio: 7000, categoria: 'jugos naturales', img: 'img/jugos/jugo-maracuya.jpg', descripcion: 'Jugo natural de maracuyá', activo: true },
+  { id: 28, nombre: 'Jugo de Fresa', precio: 8000, categoria: 'jugos naturales', img: 'img/jugos/jugo-fresa.jpg', descripcion: 'Jugo natural de fresa', activo: true },
+  { id: 29, nombre: 'Jugo de Lulo', precio: 7000, categoria: 'jugos naturales', img: 'img/jugos/jugo-lulo.jpg', descripcion: 'Jugo natural de lulo', activo: true },
+  { id: 30, nombre: 'Jugo de Guanábana', precio: 8000, categoria: 'jugos naturales', img: 'img/jugos/jugo-guanabana.jpg', descripcion: 'Jugo natural de guanábana', activo: true }
 ];
 
-/* ===== EXPORT PARA MÓDULOS ES ===== */
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { jugos };
-}
+if (typeof module !== 'undefined' && module.exports) module.exports = { jugos };

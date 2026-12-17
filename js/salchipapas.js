@@ -1,40 +1,8 @@
-/* ===== SALCHIPAPAS MODULE ===== */
 const salchipapas = [
-  {
-    id: 17,
-    nombre: "Salchipapa Tradicional",
-    precio: 0, // Precio pending - por configurar
-    categoria: "salchipapas",
-    img: "img/salchipapa.jpg",
-    descripcion: "Salchichas y papas con ketchup y mostaza"
-  },
-  {
-    id: 18,
-    nombre: "Salchipapa Especial",
-    precio: 0, // Precio pending - por configurar
-    categoria: "salchipapas",
-    img: "img/salchipapa-especial.jpg",
-    descripcion: "Salchichas y papas con salsas gourmet"
-  },
-  {
-    id: 19,
-    nombre: "Salchipapa Mixta",
-    precio: 0, // Precio pending - por configurar
-    categoria: "salchipapas",
-    img: "img/salchipapa-mixta.jpg",
-    descripcion: "Salchichas y papas con pollo y extras"
-  },
-  {
-    id: 20,
-    nombre: "Salchipapa con Pollo y Tocineta",
-    precio: 0, // Precio pending - por configurar
-    categoria: "salchipapas",
-    img: "img/salchipapa-con-pollo-y-tocineta.jpg",
-    descripcion: "Salchichas, pollo crujiente y tocino"
-  }
+  { id: 17, nombre: 'Salchipapa Tradicional', precio: 14000, categoria: 'salchipapas', img: 'img/salchipapas/salchipapa-tradicional.jpg', descripcion: 'Salchicha y papas fritas con salsas', activo: true },
+  { id: 18, nombre: 'Salchipapa Especial', precio: 19000, categoria: 'salchipapas', img: 'img/salchipapas/salchipapa-especial.jpg', descripcion: 'Salchicha, papas y queso fundido', activo: true },
+  { id: 19, nombre: 'Salchipapa Mixta', precio: 22000, categoria: 'salchipapas', img: 'img/salchipapas/salchipapa-mixta.jpg', descripcion: 'Salchicha, papas fritas y pollo', activo: true },
+  { id: 20, nombre: 'Salchipapa con Pollo y Tocineta', precio: 24000, categoria: 'salchipapas', img: 'img/salchipapas/salchipapa-pollo-tocineta.jpg', descripcion: 'Salchicha, pollo, tocineta y papas', activo: true }
 ];
 
-/* ===== EXPORT PARA MÓDULOS ES ===== */
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { salchipapas };
-}
+if (typeof module !== 'undefined' && module.exports) module.exports = { salchipapas };
